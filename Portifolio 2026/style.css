@@ -1,0 +1,371 @@
+/* ===== CORES PRINCIPAIS - MUDE AQUI ===== */
+:root {
+    --destaque: #C8A97E;
+    --fundo: #0A0A0A;
+    --card: #141414;
+    --texto: #FFFFFF;
+    --texto-sec: #888888;
+}
+
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* ===== SLIDES CONTAINER ===== */
+.slides-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ===== SLIDES ===== */
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    padding: 60px 40px;
+    overflow-y: auto;
+}
+
+.slide.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* ===== CONTEÚDO ===== */
+.slide-content {
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* ===== TÍTULOS ===== */
+h1 {
+    font-size: 54px;
+    margin-bottom: 15px;
+}
+
+h1 span {
+    color: var(--destaque);
+}
+
+h2 {
+    font-size: 42px;
+    margin-bottom: 25px;
+}
+
+h2 span {
+    color: var(--destaque);
+}
+
+.frase {
+    color: var(--destaque);
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.descricao {
+    color: var(--texto-sec);
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto 20px auto;
+}
+
+/* ===== FOTO ===== */
+.foto-container {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.foto-container img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--destaque);
+}
+
+/* ===== ESTATÍSTICAS ===== */
+.stats {
+    display: flex;
+    gap: 50px;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.stats h3 {
+    color: var(--destaque);
+    font-size: 34px;
+}
+
+.stats p {
+    color: var(--texto-sec);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* ===== HABILIDADES ===== */
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.skills span {
+    background: var(--card);
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    border: 1px solid #333;
+    transition: 0.3s;
+}
+
+.skills span:hover {
+    border-color: var(--destaque);
+    color: var(--destaque);
+}
+
+/* ===== CARDS ===== */
+.cards-slide {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.card-slide {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 16px;
+    width: 260px;
+    text-align: center;
+    border: 1px solid #333;
+    transition: 0.3s;
+}
+
+.card-slide:hover {
+    transform: translateY(-8px);
+    border-color: var(--destaque);
+}
+
+.card-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.card-slide h3 {
+    color: var(--destaque);
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.card-tag {
+    color: var(--texto-sec);
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.card-slide p {
+    color: var(--texto-sec);
+    font-size: 13px;
+}
+
+/* ===== CONTATO ===== */
+.contato-info {
+    margin: 30px 0;
+}
+
+.contato-info p {
+    margin: 15px 0;
+    font-size: 18px;
+}
+
+.contato-info a {
+    color: var(--destaque);
+    text-decoration: none;
+}
+
+.social-slide {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.social-slide a {
+    background: var(--card);
+    color: var(--texto-sec);
+    text-decoration: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    border: 1px solid #333;
+    transition: 0.3s;
+}
+
+.social-slide a:hover {
+    color: var(--destaque);
+    border-color: var(--destaque);
+}
+
+/* ===== BARRA DE PROGRESSO ===== */
+.progresso {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: var(--destaque);
+    transition: width 0.3s;
+    z-index: 200;
+}
+
+/* ===== NAVEGAÇÃO ===== */
+.nav-buttons {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    gap: 12px;
+    z-index: 100;
+}
+
+.nav-btn {
+    background: var(--destaque);
+    color: #000;
+    border: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.nav-btn:hover {
+    opacity: 0.85;
+    transform: scale(1.05);
+}
+
+/* ===== INDICADORES ===== */
+.indicadores {
+    position: fixed;
+    bottom: 30px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    z-index: 100;
+}
+
+.indicador {
+    width: 40px;
+    height: 4px;
+    background: #333;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.indicador.active {
+    background: var(--destaque);
+    width: 60px;
+}
+
+/* ===== SCROLL ===== */
+.slide::-webkit-scrollbar {
+    width: 6px;
+}
+
+.slide::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+.slide::-webkit-scrollbar-thumb {
+    background: var(--destaque);
+    border-radius: 3px;
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 768px) {
+    .slide {
+        padding: 40px 20px;
+    }
+    
+    h1 {
+        font-size: 32px;
+    }
+    
+    h2 {
+        font-size: 28px;
+    }
+    
+    .frase {
+        font-size: 16px;
+    }
+    
+    .descricao {
+        font-size: 14px;
+    }
+    
+    .stats h3 {
+        font-size: 24px;
+    }
+    
+    .stats {
+        gap: 25px;
+    }
+    
+    .card-slide {
+        width: 100%;
+        max-width: 260px;
+    }
+    
+    .foto-container img {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .nav-buttons {
+        bottom: 80px;
+        right: 15px;
+    }
+    
+    .nav-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+    
+    .indicadores {
+        bottom: 80px;
+    }
+}

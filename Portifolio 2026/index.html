@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Portfólio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- BARRA DE PROGRESSO -->
+<div class="progresso" id="progresso"></div>
+
+<!-- CONTAINER DE SLIDES -->
+<div class="slides-container">
+    
+    <!-- SLIDE 1 - INÍCIO -->
+    <div class="slide" id="slide1">
+        <div class="slide-content">
+            <div class="foto-container">
+                <img src="foto-perfil.jpeg" alt="Minha foto" 
+image'https://c:\Users\Pedro\Downloads\WhatsApp Image 2026-06-10 at 21.20.20.jpeg=📸+SUA+FOTO'">
+            </div>
+            <h1>Olá! Eu sou <span>Giovanna M.C</span></h1>
+            <p class="frase">🚀 Criatividade com propósito</p>
+            <p class="descricao">Designer e desenvolvedora apaixonada por criar experiências digitais que conectam pessoas e marcas de forma autêntica.</p>
+            
+            <div class="stats">
+                <div><h3>3+</h3><p>PROJETOS</p></div>
+                <div><h3>Junior Aprendiz</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 2 - SOBRE -->
+    <div class="slide" id="slide2">
+        <div class="slide-content">
+            <h2>Sobre <span>mim</span></h2>
+            <p class="descricao" style="text-align: center;">Sou profissional em <strong>Marilia</strong>, com mais de 4 anos de experiência em design e desenvolvimento front-end.</p>
+            <p class="descricao" style="text-align: center;">Minha jornada começou no design gráfico e evoluiu para o universo digital, onde hoje combino estética e funcionalidade.</p>
+            
+            <div class="skills">
+                <span>UI/UX Design</span>
+                <span>Figma</span>
+                <span>HTML/CSS</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3 - PROJETOS -->
+    <div class="slide" id="slide3">
+        <div class="slide-content">
+            <h2 style="text-align: center;">Meus <span>Projetos</span></h2>
+            <div class="cards-slide">
+                <div class="card-slide">
+                    <div class="card-icon">🌿</div>
+                    <h3>EcoNexus</h3>
+                    <div class="card-tag">Web Design · 2026</div>
+                    <p>Plataforma sustentável para conectar produtores locais.</p>
+                </div>
+                <div class="card-slide">
+                    <div class="card-icon">🌸</div>
+                    <h3>Floratta</h3>
+                    <div class="card-tag">Branding · 2026</div>
+                    <p>Identidade visual para marca de cosméticos naturais.</p>
+                </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4 - CONTATO -->
+    <div class="slide" id="slide4">
+        <div class="slide-content">
+            <h2 style="text-align: center;">Vamos <span>conversar</span>?</h2>
+            <p class="descricao" style="text-align: center;">Estou aberta a novos projetos, colaborações e oportunidades.</p>
+            
+            <div class="contato-info">
+                <p>📧 <a href="mailto:ana@exemplo.com">mcgiovanna86@gmial.com</a></p>
+                <p>📱 <a href="tel:5511999999999">(14)99165-2776</a></p>
+            </div>
+            
+            <div class="social-slide">
+                <a href="#">LinkedIn</a>
+                <a href="#">GitHub</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- BOTÕES DE NAVEGAÇÃO -->
+<div class="nav-buttons">
+    <button class="nav-btn" id="btnAnterior" title="Anterior">◀</button>
+    <button class="nav-btn" id="btnProximo" title="Próximo">▶</button>
+</div>
+
+<!-- INDICADORES -->
+<div class="indicadores" id="indicadores">
+    <div class="indicador" data-slide="1"></div>
+    <div class="indicador" data-slide="2"></div>
+    <div class="indicador" data-slide="3"></div>
+    <div class="indicador" data-slide="4"></div>
+</div>
+
+<script>
+    // ===== SISTEMA DE SLIDES =====
+    let slideAtual = 1;
+    const totalSlides = 4;
+    
+    function mostrarSlide(numero) {
+        for(let i = 1; i <= totalSlides; i++) {
+            const slide = document.getElementById(`slide${i}`);
+            if(slide) slide.classList.remove('active');
+        }
+        
+        const slideAtualElement = document.getElementById(`slide${numero}`);
+        if(slideAtualElement) slideAtualElement.classList.add('active');
+        
+        for(let i = 1; i <= totalSlides; i++) {
+            const indicador = document.querySelector(`.indicador[data-slide="${i}"]`);
+            if(indicador) {
+                if(i === numero) {
+                    indicador.classList.add('active');
+                } else {
+                    indicador.classList.remove('active');
+                }
+            }
+        }
+        
+        const progresso = (numero / totalSlides) * 100;
+        document.getElementById('progresso').style.width = `${progresso}%`;
+        slideAtual = numero;
+    }
+    
+    function proximoSlide() {
+        let novo = slideAtual + 1;
+        if(novo > totalSlides) novo = 1;
+        mostrarSlide(novo);
+    }
+    
+    function anteriorSlide() {
+        let novo = slideAtual - 1;
+        if(novo < 1) novo = totalSlides;
+        mostrarSlide(novo);
+    }
+    
+    document.getElementById('btnProximo').addEventListener('click', proximoSlide);
+    document.getElementById('btnAnterior').addEventListener('click', anteriorSlide);
+    
+    document.querySelectorAll('.indicador').forEach(ind => {
+        ind.addEventListener('click', () => {
+            const slide = parseInt(ind.getAttribute('data-slide'));
+            mostrarSlide(slide);
+        });
+    });
+    
+    document.addEventListener('keydown', (e) => {
+        if(e.key === 'ArrowRight') proximoSlide();
+        if(e.key === 'ArrowLeft') anteriorSlide();
+    });
+    
+    mostrarSlide(1);
+</script>
+
+</body>
+</html>
